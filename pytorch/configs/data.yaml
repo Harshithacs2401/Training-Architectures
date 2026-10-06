@@ -1,0 +1,78 @@
+# ==========================================
+# DATA CONFIGURATION
+# ==========================================
+
+data:
+  # -------------------------
+  # Dataset
+  # -------------------------
+
+  name: cifar10
+
+  root: ./data
+
+  # -------------------------
+  # Dataset locations
+  # -------------------------
+
+  raw_dir: ./data/raw
+
+  processed_dir: ./data/processed
+
+  splits_dir: ./data/splits
+
+  # -------------------------
+  # Dataset split
+  # -------------------------
+
+  validation_ratio: 0.1
+
+  test_ratio: 0.2
+
+  seed: 42
+
+  # -------------------------
+  # Image configuration
+  # -------------------------
+
+  image:
+    channels: 3
+
+    height: 32
+
+    width: 32
+
+  # -------------------------
+  # Classes
+  # -------------------------
+
+  num_classes: 10
+
+  class_names:
+    - airplane
+    - automobile
+    - bird
+    - cat
+    - deer
+    - dog
+    - frog
+    - horse
+    - ship
+    - truck
+
+  # -------------------------
+  # DataLoader
+  # -------------------------
+
+  dataloader:
+    batch_size: 64
+
+    num_workers: 4
+
+    shuffle: true
+
+    pin_memory: true
+
+    drop_last: true
+
+    persistent_workers: true
