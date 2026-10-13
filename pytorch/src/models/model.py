@@ -1,5 +1,4 @@
-from .cnn import CNN
-
+from .architectures.cnn import CNN
 
 def create_model(
     model_name="cnn",
