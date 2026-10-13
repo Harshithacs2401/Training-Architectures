@@ -1,8 +1,9 @@
 from torch.utils.data import DataLoader
 
 
-def create_dataloaders(
+def create_dataloaders_all_in_one(
     train_dataset,
+    val_dataset,
     test_dataset,
     batch_size=64,
     num_workers=4,
@@ -17,6 +18,14 @@ def create_dataloaders(
         drop_last=True,
     )
 
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers,
+        pin_memory=True,
+    )
+
     test_loader = DataLoader(
         test_dataset,
         batch_size=batch_size,
@@ -25,4 +34,23 @@ def create_dataloaders(
         pin_memory=True,
     )
 
-    return train_loader, test_loader
+    return train_loader,val_loader, test_loader
+
+
+
+def create_dataloaders(
+    dataset,
+    batch_size=64,
+    num_workers=4,
+):
+
+    loader = DataLoader(
+        dataset,
+        batch_size=batch_size,
+        shuffle=True,
+        num_workers=num_workers,
+        pin_memory=True,
+        drop_last=True,
+    )
+
+    return loader
