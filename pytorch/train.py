@@ -1,18 +1,10 @@
 import torch
 
-from src.data import (
-    create_datasets,
-    create_dataloaders,
-)
-
+from src.data import (create_datasets,create_dataloaders,)
 from src.models import create_model
 from src.losses import create_loss
-
-from src.optimizers import (
-    create_optimizer,
-    create_scheduler,
-)
-
+from src.optimzers.optimize import (create_optimizer)
+from src.optimzers.scheduler import (create_scheduler)
 from src.training import Trainer
 
 
@@ -38,44 +30,24 @@ def main():
     # Device
     # -------------------------
 
-    device = torch.device(
-        "cuda"
-        if torch.cuda.is_available()
-        else "cpu"
-    )
-
+    device = torch.device("cuda"if torch.cuda.is_available()else "cpu")
     print(f"Device: {device}")
 
     # -------------------------
     # Data
     # -------------------------
 
-    (
-        train_dataset,
-        validation_dataset,
-        test_dataset,
-    ) = create_datasets()
+    (train_dataset,validation_dataset,test_dataset) = create_datasets()
 
-    (
-        train_loader,
-        validation_loader,
-        test_loader,
-    ) = create_dataloaders(
-        train_dataset=train_dataset,
-        validation_dataset=validation_dataset,
-        test_dataset=test_dataset,
-        batch_size=batch_size,
-        num_workers=num_workers,
-    )
+    (train_loader) = create_dataloaders(dataset=train_dataset,batch_size=batch_size,num_workers=num_workers)
+    (validation_loader) = create_dataloaders(dataset=validation_dataset,batch_size=batch_size,num_workers=num_workers)
+    (test_loader) = create_dataloaders(dataset=test_dataset,batch_size=batch_size,num_workers=num_workers)
 
     # -------------------------
     # Model
     # -------------------------
 
-    model = create_model(
-        model_name=model_name,
-        num_classes=10,
-    )
+    model = create_model(model_name=model_name,num_classes=10)
 
     model = model.to(device)
 
