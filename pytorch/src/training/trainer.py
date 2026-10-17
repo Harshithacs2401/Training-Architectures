@@ -42,6 +42,7 @@ class Trainer:
         self.best_val_loss = float("inf")
 
     def train(self):
+        
 
         for epoch in range(
             1,
@@ -72,9 +73,7 @@ class Trainer:
 
             validation_metrics = validate(
                 model=self.model,
-                dataloader=(
-                    self.validation_loader
-                ),
+                dataloader=(self.validation_loader),
                 loss_fn=self.loss_fn,
                 device=self.device,
             )
@@ -118,17 +117,12 @@ class Trainer:
             # -------------------------
 
             save_checkpoint(
-                path=(
-                    self.checkpoint_dir
-                    / "last.pt"
-                ),
+                path=(self.checkpoint_dir/ "last.pt"),
                 epoch=epoch,
                 model=self.model,
                 optimizer=self.optimizer,
                 scheduler=self.scheduler,
-                best_metric=(
-                    self.best_val_loss
-                ),
+                best_metric=(self.best_val_loss),
             )
 
             # -------------------------
@@ -148,9 +142,7 @@ class Trainer:
                     model=self.model,
                     optimizer=self.optimizer,
                     scheduler=self.scheduler,
-                    best_metric=(
-                        self.best_val_loss
-                    ),
+                    best_metric=(self.best_val_loss),
                 )
 
                 print(
