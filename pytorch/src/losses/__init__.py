@@ -5,7 +5,7 @@ from .classification import binary_cross_entropy
 from .regression import mse
 from .regression import mae
 from .regression import huber
-from .custom import FocalLoss
+from .custom import FocalLoss,instance_segmentation_loss
 
 
 def create_loss(loss_name):
@@ -27,6 +27,9 @@ def create_loss(loss_name):
 
     if loss_name == "focal":
         return FocalLoss()
+
+    if loss_name == "instance_segmentation_loss":
+            return instance_segmentation_loss
 
     raise ValueError(
         f"Unknown loss: {loss_name}"
