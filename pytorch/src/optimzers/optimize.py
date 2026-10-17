@@ -11,14 +11,13 @@ def create_adam(parameters, lr=1e-3, weight_decay=0.0, **kwargs):
     )
 
 
-def create_adamw(parameters, lr=1e-3, weight_decay=1e-2, **kwargs):
+def create_adamw(parameters,lr=1e-3,weight_decay=0.01,**kwargs,):
     return torch.optim.AdamW(
-        parameters,
+        params=parameters,
         lr=lr,
         weight_decay=weight_decay,
         **kwargs,
     )
-
 
 def create_sgd(
     parameters,
