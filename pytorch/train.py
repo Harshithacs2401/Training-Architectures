@@ -6,6 +6,7 @@ from src.losses import create_loss
 from src.optimzers.optimize import (create_optimizer)
 from src.optimzers.scheduler import (create_scheduler)
 from src.training import Trainer
+import torch.nn as nn 
 
 
 def main():
@@ -14,12 +15,12 @@ def main():
     # Configuration
     # -------------------------
 
-    batch_size = 64
-    num_workers = 4
-    epochs = 10
+    batch_size = 16
+    num_workers = 0
+    epochs = 50
 
-    model_name = "cnn"
-    loss_name = "cross_entropy"
+    model_name = "UNetModel"
+    loss_name = "instance_segmentation_loss"
     optimizer_name = "adamw"
     scheduler_name = "cosine"
 
@@ -37,7 +38,10 @@ def main():
     # Data
     # -------------------------
 
-    (train_dataset,validation_dataset,test_dataset) = create_datasets()
+    # (train_dataset,validation_dataset,test_dataset) = create_datasets()
+    train_dataset = torch.load(r"C:\Users\TITAN\Desktop\jwellery\dataset\datas\tensor_loader\train.pt", map_location="cpu", weights_only=True)
+    validation_dataset = torch.load(r"C:\Users\TITAN\Desktop\jwellery\dataset\datas\tensor_loader\valid.pt", map_location="cpu", weights_only=True)
+    test_dataset = torch.load(r"C:\Users\TITAN\Desktop\jwellery\dataset\datas\tensor_loader\test.pt", map_location="cpu", weights_only=True)
 
     (train_loader) = create_dataloaders(dataset=train_dataset,batch_size=batch_size,num_workers=num_workers)
     (validation_loader) = create_dataloaders(dataset=validation_dataset,batch_size=batch_size,num_workers=num_workers)
@@ -47,14 +51,14 @@ def main():
     # Model
     # -------------------------
 
-    model = create_model(model_name=model_name,num_classes=10)
+    model = create_model(model_name=model_name,num_classes=2)
 
     model = model.to(device)
 
     # -------------------------
     # Loss
     # -------------------------
-
+    # loss_fn = instance_segmentation_loss(outputs, targets)
     loss_fn = create_loss(
         loss_name
     )
@@ -62,14 +66,12 @@ def main():
     # -------------------------
     # Optimizer
     # -------------------------
-
     optimizer = create_optimizer(
-        optimizer_name=optimizer_name,
-        model=model,
-        learning_rate=learning_rate,
+        name=optimizer_name,
+        parameters=model.parameters(),
+        lr=learning_rate,
         weight_decay=weight_decay,
     )
-
     # -------------------------
     # Scheduler
     # -------------------------
