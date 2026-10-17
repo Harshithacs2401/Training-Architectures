@@ -1,4 +1,5 @@
 import torch
+from .loader_process import data_loader_process
 
 
 def train_one_epoch(
@@ -14,18 +15,17 @@ def train_one_epoch(
     total_loss = 0.0
     total_samples = 0
 
-    for images, labels in dataloader:
+    for batch in dataloader:
 
-        # Move batch to device
-        images = images.to(
-            device,
-            non_blocking=True,
-        )
+        images,labels = data_loader_process(batch,device)
 
-        labels = labels.to(
-            device,
-            non_blocking=True,
-        )
+        # print("Images:", images.shape)
+        # print("Target example:", labels[0])
+
+        for key, value in labels[0].items():
+            if isinstance(value, torch.Tensor):
+                # print(key, value.shape, value.dtype)
+                continue
 
         # Clear previous gradients
         optimizer.zero_grad(
@@ -37,6 +37,9 @@ def train_one_epoch(
         # -------------------------
 
         outputs = model(images)
+
+        # print("Images shape:", images.shape)
+        # print("Outputs shape:", outputs.shape)
 
         # -------------------------
         # Loss
@@ -86,3 +89,5 @@ def train_one_epoch(
     )
 
     return average_loss
+
+
