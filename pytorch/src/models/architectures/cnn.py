@@ -1,3 +1,5 @@
+
+import torch
 import torch.nn as nn
 
 
@@ -45,22 +47,44 @@ class CNN(nn.Module):
             # 128 × 4 × 4
         )
 
+        # Segmentation head
         self.classifier = nn.Sequential(
-            nn.Flatten(),
-
-            nn.Linear(
-                128 * 4 * 4,
-                256,
+            nn.Conv2d(
+                in_channels=128,
+                out_channels=64,
+                kernel_size=3,
+                padding=1,
             ),
+            nn.BatchNorm2d(64),
+            nn.ReLU(),
+
+            nn.ConvTranspose2d(
+                in_channels=64,
+                out_channels=32,
+                kernel_size=2,
+                stride=2,
+            ),
+            # 32 × 8 × 8
 
             nn.ReLU(),
 
-            nn.Dropout(0.5),
-
-            nn.Linear(
-                256,
-                num_classes,
+            nn.ConvTranspose2d(
+                in_channels=32,
+                out_channels=16,
+                kernel_size=2,
+                stride=2,
             ),
+            # 16 × 16 × 16
+
+            nn.ReLU(),
+
+            nn.ConvTranspose2d(
+                in_channels=16,
+                out_channels=num_classes,
+                kernel_size=2,
+                stride=2,
+            ),
+            # num_classes × 32 × 32
         )
 
     def forward(self, x):
